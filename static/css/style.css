@@ -1,0 +1,538 @@
+
+:root {
+    --bg: #100b17;
+    --pink: #f19ac2;
+    --pink-light: #ffd0e5;
+    --purple: #a77bd4;
+    --white: #fff5fa;
+    --muted: #c0adbd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 20%, #74304c55, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #633b8250, transparent 40%),
+        var(--bg);
+    color: var(--white);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+/* SCREENS */
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    animation: screenReveal 1s ease both;
+}
+
+@keyframes screenReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CALCULATOR */
+
+.calculator {
+    width: min(100%, 370px);
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid #ffffff20;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #291a30eF, #17101feF);
+    box-shadow: 0 25px 90px #00000070;
+    backdrop-filter: blur(15px);
+}
+
+.calculator-heart {
+    font-size: 65px;
+    color: var(--pink);
+    text-shadow: 0 0 30px #f19ac288;
+    animation: heartbeat 2s infinite;
+}
+
+.small-title {
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin: 12px 0;
+}
+
+.calculator h1 {
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.display {
+    min-height: 58px;
+    display: grid;
+    place-items: center;
+    direction: ltr;
+    background: #ffffff09;
+    border: 1px solid #f19ac255;
+    border-radius: 13px;
+    margin-bottom: 20px;
+    color: var(--pink-light);
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.keypad button {
+    height: 48px;
+    border-radius: 12px;
+    color: white;
+    background: #ffffff0c;
+    border: 1px solid #ffffff15;
+    font-size: 17px;
+    transition: .25s;
+}
+
+.keypad button:hover {
+    background: #f19ac229;
+    border-color: var(--pink);
+    transform: translateY(-2px);
+}
+
+.main-button {
+    width: 100%;
+    min-height: 53px;
+    padding: 12px 20px;
+    margin-top: 22px;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #f5a9cb, #c780c2);
+    color: #281522;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 8px 30px #e88ab544;
+    transition: .3s;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px #e88ab577;
+}
+
+.error-message {
+    color: #ff9bb6;
+    font-size: 12px;
+    min-height: 20px;
+    margin-top: 12px;
+}
+
+/* WELCOME SCREEN */
+
+.welcome-content {
+    width: min(100%, 600px);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-heart {
+    color: var(--pink);
+    font-size: 105px;
+    text-shadow: 0 0 45px #f19ac299;
+    animation: heartbeat 2s infinite;
+}
+
+.welcome-content h1 {
+    font-size: clamp(27px, 6vw, 42px);
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.welcome-content .main-button {
+    max-width: 280px;
+}
+
+/* BIRTHDAY SCREEN */
+
+.birthday-content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 750px);
+    text-align: center;
+}
+
+.birthday-content h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    line-height: 1.7;
+    color: var(--pink-light);
+    text-shadow: 0 0 35px #ed91b955;
+}
+
+.birthday-content h2 {
+    font-size: clamp(19px, 4vw, 30px);
+    color: white;
+    margin: 15px 0;
+}
+
+.birthday-content .main-button {
+    max-width: 270px;
+    margin-top: 35px;
+}
+
+/* FLOATING HEARTS */
+
+#floatingHearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-item {
+    position: absolute;
+    bottom: -70px;
+    white-space: nowrap;
+    color: var(--pink-light);
+    opacity: 0;
+    text-shadow: 0 0 15px #f19ac277;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(-10deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: .7;
+    }
+    85% {
+        opacity: .5;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(15deg);
+        opacity: 0;
+    }
+}
+
+/* HEART ANIMATION */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    15% {
+        transform: scale(1.12);
+    }
+    30% {
+        transform: scale(1);
+    }
+    45% {
+        transform: scale(1.08);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .calculator {
+        padding: 30px 18px;
+    }
+
+    .calculator h1 {
+        font-size: 22px;
+    }
+
+    .keypad button {
+        height: 46px;
+    }
+}
+
+/* شاشة التورتة */
+.cake-content {
+    width: min(90%, 500px);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: screenReveal 0.8s ease;
+}
+
+.cake-content h1 {
+    font-size: clamp(28px, 6vw, 42px);
+    margin: 15px 0;
+}
+
+.cake-content h2 {
+    font-size: 20px;
+    margin: 25px 0;
+    color: #f4c5df;
+}
+
+.cake-scene {
+    width: 280px;
+    height: 230px;
+    margin: 35px auto 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.cake-plate {
+    width: 260px;
+    height: 15px;
+    background: linear-gradient(90deg, #b98aa8, #f4c5df, #b98aa8);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 5px;
+    box-shadow: 0 8px 25px #0005;
+}
+
+.cake {
+    width: 210px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 15px;
+}
+
+.cake-top {
+    height: 35px;
+    background: #f5c5df;
+    border-radius: 50%;
+    position: relative;
+    z-index: 3;
+}
+
+.cake-middle {
+    height: 48px;
+    margin-top: -12px;
+    background: linear-gradient(90deg, #a84f85, #e99ac2, #a84f85);
+    border-radius: 12px 12px 18px 18px;
+}
+
+.cake-bottom {
+    height: 48px;
+    margin-top: -5px;
+    background: linear-gradient(90deg, #77416f, #c27ba7, #77416f);
+    border-radius: 12px 12px 20px 20px;
+}
+
+.candles {
+    display: flex;
+    gap: 28px;
+    position: absolute;
+    bottom: 145px;
+    z-index: 4;
+}
+
+.candle {
+    width: 10px;
+    height: 48px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff0f5,
+        #fff0f5 5px,
+        #d98ab5 5px,
+        #d98ab5 10px
+    );
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    width: 13px;
+    height: 21px;
+    background: radial-gradient(
+        ellipse at center,
+        #fff7b0 0%,
+        #ffbd59 55%,
+        #ff765c 100%
+    );
+    border-radius: 50% 50% 50% 50%;
+    top: -23px;
+    left: -1px;
+    transform: rotate(5deg);
+    box-shadow: 0 0 18px #ffb34d;
+    animation: flameMove 0.7s infinite alternate;
+    transform-origin: bottom center;
+}
+
+@keyframes flameMove {
+    from {
+        transform: rotate(-7deg) scale(0.95);
+    }
+
+    to {
+        transform: rotate(7deg) scale(1.08);
+    }
+}
+
+.candle.blown .flame {
+    display: none;
+}
+
+#goToMemories {
+    margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+    .cake-scene {
+        transform: scale(0.9);
+        margin-top: 20px;
+        margin-bottom: 0;
+    }
+}
+
+/* كتاب الذكريات */
+.memories-content {
+    width: min(92%, 650px);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 30px 0;
+    animation: screenReveal 0.8s ease;
+}
+
+.memories-content h1 {
+    font-size: clamp(28px, 6vw, 42px);
+    margin: 15px 0 30px;
+}
+
+.memory-book {
+    background: #f7e9ef;
+    color: #4b3044;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px #0007;
+    border: 5px solid #a66c91;
+    text-align: center;
+}
+
+.book-cover {
+    min-height: 220px;
+    padding: 35px 20px;
+    background: linear-gradient(145deg, #63365f, #a95d8d, #593052);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border-bottom: 5px solid #d6a5c1;
+}
+
+.book-cover span {
+    font-size: 35px;
+    color: #ffd9ed;
+}
+
+.book-cover h2 {
+    font-size: 30px;
+    margin: 0;
+}
+
+.book-cover p {
+    color: #f7dce9;
+    margin: 0;
+}
+
+.book-page {
+    padding: 28px 20px;
+    background: #fff8fb;
+}
+
+.book-page h2 {
+    color: #854b70;
+    margin: 25px 0 18px;
+    font-size: 23px;
+}
+
+.memory-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.memory-photos img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 4px solid white;
+    box-shadow: 0 4px 15px #70415a25;
+}
+
+.memory-photos img:last-child {
+    grid-column: 1 / -1;
+}
+
+.letter {
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+    border-right: 4px solid #bd78a1;
+    text-align: right;
+    line-height: 2;
+    box-shadow: 0 4px 15px #70415a15;
+}
+
+.letter p {
+    margin: 0;
+    white-space: pre-line;
+}
+
+.book-page audio {
+    width: 100%;
+    margin: 8px 0 20px;
+}
+
+@media (max-width: 480px) {
+    .memories-content {
+        padding: 20px 0;
+    }
+
+    .book-page {
+        padding: 20px 12px;
+    }
+
+    .memory-photos img {
+        height: 145px;
+    }
+}

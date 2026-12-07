@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100b17">
+
+    <title>كل سنة وإنتي طيبة ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- الشاشة الأولى: الآلة الحاسبة -->
+    <main id="calculatorScreen" class="screen">
+
+        <div class="calculator">
+
+            <div class="calculator-heart">♡</div>
+
+            <p class="small-title">A SPECIAL SURPRISE</p>
+
+            <h1>عندك سؤال صغير ❤️</h1>
+
+            <p class="description">
+                دخّلي التاريخ عشان تفتحي المفاجأة
+            </p>
+
+            <div class="display">
+                <span id="dateDisplay">DD / MM / YYYY</span>
+            </div>
+
+            <div class="keypad" id="keypad">
+                <button data-number="1">1</button>
+                <button data-number="2">2</button>
+                <button data-number="3">3</button>
+
+                <button data-number="4">4</button>
+                <button data-number="5">5</button>
+                <button data-number="6">6</button>
+
+                <button data-number="7">7</button>
+                <button data-number="8">8</button>
+                <button data-number="9">9</button>
+
+                <button data-action="clear">C</button>
+                <button data-number="0">0</button>
+                <button data-action="delete">⌫</button>
+            </div>
+
+            <button id="confirmDate" class="main-button">
+                تأكيد التاريخ ❤️
+            </button>
+
+            <p id="errorMessage" class="error-message"></p>
+
+        </div>
+
+    </main>
+
+
+    <!-- الشاشة الثانية: افتحي المفاجأة -->
+    <main id="welcomeScreen" class="screen" hidden>
+
+        <div class="welcome-content">
+
+            <div class="welcome-heart">♡</div>
+
+            <p class="small-title">MADE WITH LOVE</p>
+
+            <h1>في مفاجأة صغيرة مستنياكي ❤️</h1>
+
+            <button id="openSurprise" class="main-button">
+                افتحي مفاجأتك ❤️
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- الشاشة الثالثة: التهنئة -->
+    <main id="birthdayScreen" class="screen" hidden>
+
+        <div id="floatingHearts"></div>
+
+        <div class="birthday-content">
+
+            <p class="small-title">HAPPY BIRTHDAY</p>
+
+            <h1>كل سنة وإنتي طيبة يا حبيبي</h1>
+
+            <h2>أحلى يوم في حياتي ده ❤️</h2>
+
+            <button id="goToCake" class="main-button">
+                عندي ليكي أمنية 🎂
+            </button>
+
+        </div>
+
+    </main>
+
+<!-- الشاشة الرابعة: التورتة والأمنية -->
+<main id="cakeScreen" class="screen" hidden>
+
+    <div class="cake-content">
+
+        <p class="small-title">MAKE A WISH</p>
+
+        <h1>يلا نتمنى أمنية ❤️</h1>
+
+        <p class="description">
+            عندك أمنية حلوة؟ اقفلي عينيكي واتمنيها
+        </p>
+
+        <div class="cake-scene">
+
+            <div class="candles">
+                <div class="candle">
+                    <span class="flame"></span>
+                </div>
+
+                <div class="candle">
+                    <span class="flame"></span>
+                </div>
+
+                <div class="candle">
+                    <span class="flame"></span>
+                </div>
+            </div>
+
+            <div class="cake">
+                <div class="cake-top"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-bottom"></div>
+            </div>
+
+            <div class="cake-plate"></div>
+
+        </div>
+
+        <h2 id="wishMessage">كل سنة وإنتي أحلى أمنية ❤️</h2>
+
+        <button id="blowCandles" class="main-button">
+            اطفي الشموع 🕯️
+        </button>
+
+        <button id="goToMemories" class="main-button" hidden>
+            افتحي كتاب ذكرياتنا 📖
+        </button>
+
+    </div>
+
+</main>
+
+<!-- الشاشة الخامسة: كتاب الذكريات -->
+<main id="memoriesScreen" class="screen" hidden>
+
+    <div class="memories-content">
+
+        <p class="small-title">OUR MEMORIES</p>
+
+        <h1>كتاب ذكرياتنا ❤️</h1>
+
+        <div class="memory-book">
+
+            <div class="book-cover">
+                <span>♡</span>
+                <h2>حكايتنا الحلوة</h2>
+                <p>كل ذكرى وليها مكان في قلبي</p>
+                <span>♡</span>
+            </div>
+
+            <div class="book-page">
+
+                <h2>صورك الحلوة الي بتخليني اسرح ف جمالك 📸</h2>
+
+                <div class="memory-photos">
+                    <img src="{{ url_for('static', filename='images/photo1.jpg') }}" alt="ذكرى جميلة">
+                    <img src="{{ url_for('static', filename='images/photo2.jpg') }}" alt="ذكرى جميلة">
+                    <img src="{{ url_for('static', filename='images/photo3.jpg') }}" alt="ذكرى جميلة">
+                </div>
+                <h2>رسالة ليكي 💌</h2>
+                <div class="letter">
+                    <p>
+                    ازيكك يبوبي عامله ايه يحبيبي احب اقولك انك وحشتيني اوي اوي اوي واكيد مش هيجي عيد ميلادك وانا معيدش عليكي لو محصلش يبقا مت بقا عشان معنديش حد ف غلاوتك يبوبي كل سنه وانتي طيبه يحبيبي وسنه سعيده ان شاء الله تبقا مليانه فرح ومفجأه حلوه تفرح قلبك وتفرحك وتبقا سنه وشها حلو عليكي كده واشوفك ناجحه وطالعه ب امتياز عقبال م اشوفك اشطر واحلي مهندسه ف حياتي كل سنه وانتي احن حد علي هادي واطيب قلب وكل سنه وانتي كل حاجه ليا امي وبنتي وحبيبتي وصحبتي واختي والي بتقف معايا ف كل حاجه ومش بتسيبني لدماغي ولا افكر ف حاجه لوحدي والوحيده الي بتسامحني كتير اوي وعايز اقولك يحبيبه انك انسانه جميله اوي والله وتستاهلي كل الخير والحجات الحلوه ف الدنيا كده وتفضلي تضحكي طول عمرك عشان ضحكتك حلوه تستاهل تتشاف ومش عايزك تقلقي من مستقبلنا يحبيبه مفيش حاجه بعيده عن ربنا منعرفش الخير فين من الي حصل وانا وعد مني مش هسيبك يحبيبه لوحدك ولا هبعد عنك ولا هنساكي انتي قاعده جوا قلبي من جوه كده نايمه في مقدرش يحبيبه اسيبك لحد غيري انتي مراتي كده كده ان شاء الله ومش هعيش كل الي حلمناه سوا غير معاكي انتي وهتفضلي طول عمرك بنتي الي بخاف عليها وبقلق عليها من الهوا انتي عارفه مبيعديش يوم الا لما اشوفك بتروحي فين وبتيجي من فين ومش بطمن ولا ارتاح غير اما اشوفك ف البيت وعايز اقولك انتي تستاهلي احاول عشان مش مره ولا اتنين ولا تلاته مليون مره يحبيبه انتي جميله اوييييي وطيبههه وحنينه وحاجه غاليه كده تستاهل الصعوبه شفتي قبل كده ف حياتك حد بيوصل لحاجه غاليه بسهوله اكيد لا واطمني انا بحبك بحبك اويييي وهفضل احاول مهما حصل بحبك يحبيبه ووحشتيني ووحشني كلامنا وضحكنا وهزارنا مع بعضنا ووحشني صوتك وصورتك يحبيبه حاسس ان حياتي ناقصه من غيرك الي بيخليني اضحك مش موجود بس الحمدلله كل سنههه وانتييي طيبهههه يبوبييي ي اجمل واحلي ضحكه وعيون شفتها عيونك وحشاني اويي كدههه وبصتك ليااا اهههه كل حاجه وحشتني حاسس ان ليا بدري مكتبتش ليكي مسج زي دي وعدينا بفتره طويله كانت مش احسن حاجه من وقت ثانويه عامه بتاعتي لغايه الي حصل 😂😂😂بس اهو بكتبلك يعم معلش 😂عارفه يبوبتي انتي عسل والله جميله وهاديه وحلوه وملامحك حلوه وجسمك حلو وكلو كلو حلو وعيونك وشفايفك وخدودك وايديكيي كلك تحفه وريحتك خطيره بموتفيها بتلكك ابقا جنبك بقيت شمااامممم بتعاطا حبيبه بس اجمل مخدر 😘بحبك يحبيبه وربنا يخليكي ليا يحبيبي وميحرمنيش منك يارب ونتقابل ف الحلال بقا عشان ابوس واحضن براحتي حته الاشطا دي💗💗💗💗💗
+                    </p>
+                </div>
+
+                <h2>سربرايز نونو🎧</h2>
+
+                <audio controls>
+                    <source src="{{ url_for('static', filename='audio/voice.ogg') }}" type="audio/mpeg">
+                </audio>
+
+                <h2>أغنيه ليكي🎵</h2>
+
+                <audio controls>
+                    <source src="{{ url_for('static', filename='audio/song.mp3') }}" type="audio/mpeg">
+                </audio>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+    <!-- ملفات JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
